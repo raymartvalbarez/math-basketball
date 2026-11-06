@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#14532d">
+<meta name="description" content="Math Basketball — General Mathematics functions game for Bago National High School, Roxas City.">
+<title>Math Basketball · Bago NHS</title>
+<style>
+:root {
+  --ink: #14261c;
+  --leaf: #14532d;
+  --leaf-deep: #0f2918;
+  --ball: #ea580c;
+  --cream: #fff7ed;
+  --line: #d6d3d1;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; height: 100%; height: 100dvh;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: linear-gradient(180deg, #166534 0%, #14532d 38%, #0f2918 100%);
+  color: #fff; overflow: hidden;
+}
+body { display: flex; flex-direction: column; }
+button, select { font-family: inherit; }
+button:focus-visible, select:focus-visible { outline: 3px solid #fdba74; outline-offset: 2px; }
+header.app {
+  flex: 0 0 auto;
+  padding: 10px 12px;
+  padding-top: max(10px, env(safe-area-inset-top));
+  background: linear-gradient(90deg, var(--leaf-deep), #166534);
+  display: flex; align-items: center; gap: 10px;
+  border-bottom: 3px solid #ea580c;
+}
+.logo {
+  width: 42px; height: 42px; border-radius: 50%; flex: 0 0 auto; position: relative;
+  background: radial-gradient(circle at 32% 30%, #ffedd5, #fb923c 40%, #c2410c 74%);
+  box-shadow: inset -5px -6px 0 rgba(0,0,0,.18), 0 2px 0 #9a3412;
+}
+.logo:before, .logo:after {
+  content: ""; position: absolute; inset: 7px; border-radius: 50%;
+  border: 1.6px solid rgba(124, 45, 18, .85);
+}
+.logo:before { border-top-color: transparent; border-bottom-color: transparent; }
+.logo:after { border-left-color: transparent; border-right-color: transparent; transform: rotate(18deg); }
+header h1 { font-size: 1.05rem; margin: 0; line-height: 1.15; flex: 1; min-width: 0; }
+header small { display: block; opacity: .88; font-weight: 650; font-size: .68rem; margin-top: 2px; }
+#btn-sound {
+  margin-left: auto; background: #ffedd5; color: #7c2d12; border: 0; border-radius: 999px;
+  padding: 8px 12px; font-weight: 800; font-size: .82rem; min-height: 40px;
+}
+#demo-banner {
+  display: none; background: #fef3c7; color: #7c2d12; text-align: center;
+  font-weight: 800; font-size: .78rem; padding: 6px 10px; letter-spacing: .2px;
+}
+body.demo #demo-banner { display: block; }
+.screen { display: none; flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; }
+.screen.active { display: flex; flex-direction: column; }
+.card {
+  background: #fff; color: var(--ink); border-radius: 16px; padding: 16px;
+  margin: 12px; max-width: 480px; width: calc(100% - 24px); align-self: center;
+  box-shadow: 0 10px 28px rgba(0,0,0,.28);
+}
+.hero-art {
+  height: 112px; border-radius: 12px; position: relative; overflow: hidden; margin-bottom: 10px;
+  background: linear-gradient(#7dd3fc 0%, #d9f99d 52%, #15803d 52%, #166534 100%);
+}
+.ha-roof { position: absolute; left: 0; right: 0; top: 0; height: 18px; background: repeating-linear-gradient(90deg, #8d6e63 0 10px, #a1887f 10px 14px); }
+.ha-post { position: absolute; top: 18px; bottom: 0; width: 8px; background: #6d4c41; }
+.ha-post.l { left: 18px; } .ha-post.r { right: 18px; }
+.ha-board {
+  position: absolute; left: 50%; top: 26px; width: 54px; height: 34px; margin-left: -27px;
+  background: #fff; border: 3px solid #334155; border-radius: 3px;
+}
+.ha-rim {
+  position: absolute; left: 50%; top: 60px; width: 40px; height: 12px; margin-left: -20px;
+  border: 3px solid #dc2626; border-top: 0; border-radius: 0 0 12px 12px;
+}
+.ha-ball {
+  position: absolute; left: 58%; bottom: 12px; width: 22px; height: 22px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffedd5, #ea580c 55%, #9a3412);
+  box-shadow: 0 3px 0 rgba(0,0,0,.2);
+}
+.badge {
+  display: inline-block; background: #ffedd5; color: #9a3412; font-weight: 800;
+  font-size: .72rem; padding: 4px 10px; border-radius: 999px;
+}
+.hero h2 { margin: 8px 0 0; font-size: 1.15rem; color: var(--leaf-deep); }
+.hero p { margin: 4px 0 0; color: #444; font-size: .9rem; }
+label { display: block; font-weight: 750; margin: 10px 0 4px; font-size: .88rem; }
+select {
+  width: 100%; min-height: 48px; padding: 12px; font-size: 16px;
+  border: 1.5px solid var(--line); border-radius: 10px; background: #fafaf9; color: var(--ink);
+}
+select:disabled { opacity: .55; background: #eee; }
+button.primary, button.secondary, button.lvl {
+  width: 100%; min-height: 48px; margin-top: 10px; padding: 12px 14px;
+  font-size: 1.02rem; border: 0; border-radius: 12px; font-weight: 800;
+}
+button.primary { background: linear-gradient(180deg, #fdba74, #ea580c); color: #431407; box-shadow: 0 3px 0 #9a3412; }
+button.primary:active { transform: translateY(2px); box-shadow: 0 1px 0 #9a3412; }
+button.primary:disabled { opacity: .5; }
+button.secondary { background: #ecfdf3; color: #14532d; }
+button.lvl {
+  background: linear-gradient(180deg, #22c55e, #15803d); color: #fff; box-shadow: 0 3px 0 #14532d;
+}
+.note { font-size: .8rem; line-height: 1.45; color: #444; margin: 10px 0 0; }
+#load-status { font-size: .8rem; color: #57534e; margin-top: 6px; min-height: 1.2em; }
+#load-status.err { color: #b91c1c; font-weight: 700; }
+#player-label { font-size: .86rem; font-weight: 700; color: #14532d; margin-top: 8px; }
+.steps { margin: 8px 0 0; padding-left: 18px; color: #3f3f46; font-size: .86rem; }
+.steps li { margin: 3px 0; }
+#screen-game { overflow: hidden; background: #052e16; min-height: 0; }
+#screen-game.active { display: flex; }
+#hud {
+  flex: 0 0 auto; padding: 8px 10px 6px;
+  background: linear-gradient(180deg, #052e16, #14532d);
+}
+#hud-top {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 6px; font-weight: 800; font-size: .8rem; flex-wrap: wrap;
+}
+#hud-attempt { width: 100%; text-align: center; color: #fde68a; letter-spacing: .2px; order: -1; }
+#hud-lives { letter-spacing: 1px; }
+#hud-lives.pop { animation: pop .35s ease; }
+@keyframes pop { 50% { transform: scale(1.15); } }
+#hud-prompt {
+  margin-top: 6px; background: var(--cream); color: #1c1917; font-weight: 800;
+  font-size: clamp(16px, 4vw, 20px); line-height: 1.3; text-align: center;
+  padding: 8px 8px; border-radius: 10px; max-height: 5.6em; overflow: auto;
+}
+#hud-prompt.long { font-size: clamp(14px, 3.4vw, 17px); }
+#timer-wrap {
+  margin-top: 6px; height: 10px; background: #064e3b; border-radius: 6px;
+  overflow: hidden; position: relative; border: 1px solid rgba(255,255,255,.2);
+}
+#timer-bar { height: 100%; width: 100%; background: #22c55e; border-radius: 6px; }
+#timer-wrap.urgent #timer-bar { background: #ef4444; }
+#timer-label { position: absolute; right: 4px; top: -15px; font-size: .68rem; font-weight: 800; }
+#game-wrap { flex: 1; min-height: 180px; position: relative; }
+#game { display: block; width: 100%; height: 100%; touch-action: none; }
+#controls {
+  flex: 0 0 auto; display: flex; gap: 8px; align-items: center;
+  padding: 8px 10px max(10px, env(safe-area-inset-bottom));
+  background: #052e16;
+}
+#btn-exit {
+  background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.35);
+  border-radius: 10px; padding: 8px 10px; font-weight: 800; min-height: 44px;
+}
+#controls .hint { flex: 1; font-size: .75rem; line-height: 1.3; opacity: .95; }
+#controls label.tap {
+  flex: 0 0 auto; font-size: .78rem; font-weight: 800; display: flex; align-items: center; gap: 6px;
+  background: #ffedd5; color: #7c2d12; border-radius: 999px; padding: 8px 10px; min-height: 44px;
+}
+#controls label.tap input { width: 18px; height: 18px; }
+table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+th, td { padding: 8px 6px; border-bottom: 1px solid #e7e5e4; text-align: left; }
+th { background: #ecfdf3; }
+.no-tries { background: #fef2f2; color: #991b1b; padding: 14px; border-radius: 12px; text-align: center; line-height: 1.45; }
+#sum-sync { font-size: .82rem; line-height: 1.4; }
+#sum-title { margin: 0 0 8px; color: var(--leaf-deep); }
+#sum-detail { margin: 0; line-height: 1.45; }
+tr.rank-1 { background: linear-gradient(90deg, #fffbeb, #fef3c7); }
+tr.rank-2 { background: #f5f5f4; }
+tr.rank-3 { background: #ffedd5; }
+td.rank-cell { font-weight: 800; white-space: nowrap; }
+td.pts { font-weight: 800; color: #14532d; }
+.board-link {
+  display: block; text-align: center; margin-top: 10px; font-weight: 800; color: #14532d;
+  text-decoration: none; padding: 10px; border-radius: 10px; background: #ecfdf3;
+}
+.muted { text-align: center; color: #78716c; padding: 12px; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  header.app { padding: 4px 10px; }
+  header.app small { display: none; }
+  .logo { width: 32px; height: 32px; }
+  #demo-banner { padding: 3px 8px; }
+  #hud { padding: 4px 8px; }
+  #hud-prompt { padding: 4px 6px; max-height: 3.4em; }
+  #controls { padding: 4px 8px max(4px, env(safe-area-inset-bottom)); }
+  #game-wrap { min-height: 140px; }
+}
+</style>
+</head>
+<body>
+<header class="app">
+  <div class="logo" aria-hidden="true"></div>
+  <h1>Math Basketball<small>Bago National High School · Roxas City · ADM</small></h1>
+  <button type="button" id="btn-sound" aria-pressed="true">Sound on</button>
+</header>
+<div id="demo-banner">Demo mode · scores are not saved · no try is used</div>
+
+<section id="screen-start" class="screen active">
+  <div class="card">
+    <div class="hero-art" aria-hidden="true">
+      <div class="ha-roof"></div>
+      <div class="ha-post l"></div>
+      <div class="ha-post r"></div>
+      <div class="ha-board"></div>
+      <div class="ha-rim"></div>
+      <div class="ha-ball"></div>
+    </div>
+    <div class="hero">
+      <div class="badge">General Mathematics · Functions</div>
+      <h2>Shoot the hoop with the right value.</h2>
+      <p>Teacher Raymart Valbarez · Grade 11 and 12 · 1 official try</p>
+    </div>
+    <ol class="steps">
+      <li>Read the function on the prompt.</li>
+      <li>Drag the ball back and release to shoot, or turn on Tap aim and tap a hoop.</li>
+      <li>A swish on the correct hoop scores. A miss, a wrong hoop, or running out of time costs a life.</li>
+    </ol>
+    <label for="inp-grade">Grade</label>
+    <select id="inp-grade"><option value="">Loading…</option></select>
+    <label for="inp-section">Section</label>
+    <select id="inp-section" disabled><option value="">Select grade first</option></select>
+    <label for="inp-name">Name</label>
+    <select id="inp-name" disabled><option value="">Select section first</option></select>
+    <div id="load-status">Loading class list…</div>
+    <button type="button" class="secondary" id="btn-reload" hidden>Reload class list</button>
+    <button type="button" class="primary" id="btn-play" disabled>Continue</button>
+    <button type="button" class="secondary" id="btn-go-board">Leaderboard</button>
+    <p class="note">5 levels × 10 shots · 3 lives each level, fresh every level · about 12–18 seconds a shot · Wrong shots never show the answer · Points rise by level, plus a small time bonus.</p>
+    <div id="levels-wrap" hidden>
+      <div id="player-label"></div>
+      <div id="level-btns"></div>
+    </div>
+  </div>
+</section>
+
+<section id="screen-game" class="screen">
+  <div id="hud">
+    <div id="hud-top">
+      <span id="hud-attempt">1 try only</span>
+      <span id="hud-level">L1</span>
+      <span id="hud-q">1/10</span>
+      <span>Score <span id="hud-score">0</span></span>
+      <span id="hud-lives" aria-label="Lives">🏀🏀🏀</span>
+    </div>
+    <div id="hud-prompt">Get ready…</div>
+    <div id="timer-wrap" role="progressbar" aria-valuemin="0" aria-valuemax="18" aria-valuenow="18" aria-label="Time left">
+      <div id="timer-bar"></div>
+      <span id="timer-label">18s</span>
+    </div>
+  </div>
+  <div id="game-wrap"><canvas id="game" width="360" height="480" aria-label="Covered basketball court. Four hoops show the choices."></canvas></div>
+  <div id="controls">
+    <button type="button" id="btn-exit">Exit</button>
+    <div class="hint" id="ctrl-hint">Tap a hoop to shoot · or drag the ball back and release</div>
+    <label class="tap"><input type="checkbox" id="chk-tap" checked> Tap aim</label>
+  </div>
+</section>
+
+<section id="screen-summary" class="screen">
+  <div class="card">
+    <h2 id="sum-title">Level done</h2>
+    <p id="sum-detail"></p>
+    <p id="sum-sync"></p>
+    <button type="button" class="primary" id="btn-next">Next level</button>
+    <button type="button" class="secondary" id="btn-retry" hidden>Play again</button>
+    <button type="button" class="secondary" id="btn-menu">Back</button>
+  </div>
+</section>
+
+<section id="screen-board" class="screen">
+  <div class="card">
+    <strong>Leaderboard · Grade 11 &amp; 12</strong>
+    <label for="board-filter" class="sr-only">Filter</label>
+    <select id="board-filter" style="margin-top:8px">
+      <option value="all">All</option>
+      <option value="11">Grade 11</option>
+      <option value="12">Grade 12</option>
+    </select>
+    <table>
+      <thead><tr><th>#</th><th>Name</th><th>Grade / Sec</th><th>Points</th><th>Level</th></tr></thead>
+      <tbody id="board-body"><tr><td colspan="5" class="muted">Loading…</td></tr></tbody>
+    </table>
+    <p class="note" id="board-note">Top 3 get medals. Ties: points, then level, then earliest time. No answers are shown.</p>
+    <a class="board-link" href="leaderboard.html">Open projector leaderboard</a>
+    <button type="button" class="secondary" id="btn-board-back">Back</button>
+  </div>
+</section>
+
+<div id="live" class="sr-only" aria-live="assertive"></div>
+<div id="choices" class="sr-only"></div>
+<noscript><p style="padding:16px">Math Basketball needs JavaScript.</p></noscript>
+<script src="questions.js?v=20261106mb1"></script>
+<script src="game.js?v=20261106mb1"></script>
+</body>
+</html>
