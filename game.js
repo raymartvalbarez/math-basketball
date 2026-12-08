@@ -1040,12 +1040,12 @@
       attemptScores: progress.attemptScores.slice(-4),
       ts: Date.now()
     };
-    $('sum-sync').textContent = 'Saving best score…';
+    $('sum-sync').textContent = 'Saving your score…';
     setPending(entry);
     var ok = await submitWithRetry(entry);
     $('sum-sync').textContent = ok
-      ? 'Saved online — on the leaderboard. Your score: ' + progress.bestTotal + '. Tries used: ' + progress.attemptsUsed + '/' + MAX_ATTEMPTS + '.'
-      : 'No internet — saved on this phone only. It will upload automatically when you are online (keep or reopen this page). Score: ' + progress.bestTotal + '. Tries: ' + progress.attemptsUsed + '/' + MAX_ATTEMPTS + '.';
+      ? 'Saved online — on the leaderboard. Your total: ' + progress.bestTotal + '. Tries used: ' + progress.attemptsUsed + '/' + MAX_ATTEMPTS + '.'
+      : 'No internet — saved on this phone only. It will upload automatically when you are online (keep or reopen this page). Total: ' + progress.bestTotal + '. Tries: ' + progress.attemptsUsed + '/' + MAX_ATTEMPTS + '.';
   }
 
   function paintSummaryButtons(canNext) {
@@ -1922,13 +1922,13 @@
     var left = MAX_ATTEMPTS - progress.attemptsUsed;
     $('player-label').textContent = player.name + ' · G' + player.grade +
       (player.section ? ' · ' + player.section : '') +
-      (DEMO ? ' · Demo' : ' · Best ' + progress.bestTotal);
+      (DEMO ? ' · Demo' : ' · Total ' + progress.bestTotal);
     var box = $('level-btns');
     box.innerHTML = '';
     if (!DEMO && left <= 0) {
       var msg = document.createElement('div');
       msg.className = 'no-tries';
-      msg.innerHTML = '<strong>No tries left</strong><br>Your score: <b>' + progress.bestTotal + '</b>' +
+      msg.innerHTML = '<strong>No tries left</strong><br>Your total: <b>' + progress.bestTotal + '</b>' +
         (progress.bestLevel ? ' (reached L' + progress.bestLevel + ')' : '') +
         '<br><span class="note">' + esc(boardNote()) + '</span>';
       box.appendChild(msg);
